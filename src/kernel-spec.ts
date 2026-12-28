@@ -42,47 +42,17 @@ export function createJuliaKernelSpec(
 	// Build the kernel arguments
 	// The {connection_file} and {log_file} placeholders are replaced by the supervisor
 	// Note: We use --logfile so the supervisor can find it on restore/reconnect
-	const backend = positronJuliaConfig.get<string>('backend', 'default');
-	let argv: string[];
-	if (backend === 'superkernel') {
-		const configuredPath = positronJuliaConfig.get<string>('superkernelPath', '').trim();
-		const superkernelPath = configuredPath || path.resolve(
-			__dirname,
-			'..',
-			'..',
-			'julia-superkernel',
-			'packages',
-			'JuliaSuperKernel.jl',
-		);
-		argv = [
-			installation.binpath,
-			'--threads=auto,1',
-			'--color=yes',
-			...additionalArgs,
-			`--project=${superkernelPath}`,
-			'-m',
-			'JuliaSuperKernel',
-			'--connection-file',
-			'{connection_file}',
-			'--logfile',
-			'{log_file}',
-		];
-		if (userProjectPath) {
-			argv.push('--project', userProjectPath);
-		}
-	} else {
-		argv = [
-			installation.binpath,
-			'-i',  // Interactive mode
-			'--color=yes',
-			...additionalArgs,
-			'-e',
-			getKernelStartupCode(),
-			'{connection_file}',
-			'--logfile',
-			'{log_file}',  // Log file path for kernel output
-		];
-	}
+	const argv = [
+		installation.binpath,
+		'-i',  // Interactive mode
+		'--color=yes',
+		...additionalArgs,
+		'-e',
+		getKernelStartupCode(),
+		'{connection_file}',
+		'--logfile',
+		'{log_file}',  // Log file path for kernel output
+	];
 
 	// Build environment variables
 	const env: NodeJS.ProcessEnv = {
