@@ -136,8 +136,9 @@ export class JuliaPackageManager
       );
       // Base.include instead of bare include: the bare name resolves through
       // Main and can be shadowed by a user global named `include`.
+      // Guard with isdefined so a stale _scriptSourced flag after restart self-heals.
       await this._executeAndCapture(
-        `Base.include(Main, "${escapedScriptPath}")`,
+        `isdefined(Main, :_PositronPackages) || Base.include(Main, "${escapedScriptPath}")`,
         positron.RuntimeCodeExecutionMode.Silent,
         QUERY_TIMEOUT_MS,
       );
@@ -730,6 +731,10 @@ export class JuliaPackageManager
     timeoutMs: number = QUERY_TIMEOUT_MS,
     token?: vscode.CancellationToken,
   ): Promise<string> {
+    if (code.includes(`${HELPER_MODULE}.`)) {
+      const escapedHelperPath = this._escapeJuliaStringLiteral(this._scriptPath);
+      code = `isdefined(Main, :${HELPER_MODULE}) || Base.include(Main, "${escapedHelperPath}")\n${code}`;
+    }
     // Capture stdout via a temp file rather than the kernel's stream messages.
     // Positron's runtime supervisor surfaces stream output to the console even
     // for Silent executions, which leaked the raw packages JSON to the user.
