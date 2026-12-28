@@ -130,9 +130,13 @@ export class JuliaSession
     const juliaVersionLabel = juliaReleaseDate
       ? `${juliaVersion} (${juliaReleaseDate})`
       : juliaVersion;
+    const isSuperKernel =
+      (info.banner && info.banner.includes("JuliaSuperKernel")) ||
+      Boolean(this.kernelSpec?.argv.includes("JuliaSuperKernel"));
+    const implName = isSuperKernel ? "JuliaSuperKernel" : "IJulia";
     const ijuliaVersion = info.implementation_version
-      ? `IJulia ${info.implementation_version}`
-      : "IJulia";
+      ? `${implName} ${info.implementation_version}`
+      : implName;
 
     // Preserve fixed-width spacing in ASCII banner lines in HTML output rendering.
     const preserveSpaces = (text: string): string =>

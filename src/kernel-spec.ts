@@ -122,11 +122,13 @@ export function createJuliaKernelSpec(
 
 	return {
 		argv,
-		display_name: `Julia ${installation.version}`,
+		display_name: backend === 'superkernel'
+			? `Julia ${installation.version} (SuperKernel)`
+			: `Julia ${installation.version}`,
 		language: 'julia',
 		interrupt_mode: 'signal',
 		env,
-		kernel_protocol_version: '5.3',  // IJulia supports Jupyter protocol 5.3
+		kernel_protocol_version: backend === 'superkernel' ? '5.4' : '5.3',
 	};
 }
 
