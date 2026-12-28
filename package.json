@@ -384,6 +384,22 @@
           "markdownDescription": "Path to the Julia executable, or a juliaup channel name (e.g. `1.10`, `lts`, `release`). When set in workspace settings (`.vscode/settings.json`), this pins the project to a specific Julia version. Leave empty to use the system default.",
           "scope": "window"
         },
+        "positron.julia.backend": {
+          "type": "string",
+          "enum": [
+            "default",
+            "superkernel"
+          ],
+          "default": "default",
+          "markdownDescription": "Select the Julia kernel backend. `default` uses the bundled IJulia + Positron.jl kernel; `superkernel` launches the opt-in `JuliaSuperKernel.jl` backend.",
+          "scope": "window"
+        },
+        "positron.julia.superkernelPath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Path to the `JuliaSuperKernel.jl` project directory when `#positron.julia.backend#` is set to `superkernel`. Leave empty to use the sibling `../julia-superkernel/packages/JuliaSuperKernel.jl` directory.",
+          "scope": "window"
+        },
         "julia.lint.missingrefs": {
           "type": "string",
           "enum": [
@@ -689,5 +705,10 @@
     "semver": "^7.6.3",
     "vscode-languageclient": "^9.0.1",
     "which": "^3.0.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true,
+    "@vscode/vsce-sign@2.0.9": true,
+    "keytar": false
   }
 }
