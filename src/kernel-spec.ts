@@ -70,6 +70,8 @@ export function createJuliaKernelSpec(
 		if (userProjectPath) {
 			argv.push('--project', userProjectPath);
 		}
+		LOGGER.info(`Using JuliaSuperKernel backend at ${superkernelPath}`);
+		LOGGER.info(`  superkernel argv: ${argv.join(' ')}`);
 	} else {
 		argv = [
 			installation.binpath,
