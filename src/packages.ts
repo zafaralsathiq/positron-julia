@@ -731,10 +731,9 @@ export class JuliaPackageManager
     timeoutMs: number = QUERY_TIMEOUT_MS,
     token?: vscode.CancellationToken,
   ): Promise<string> {
-    if (code.includes(`${HELPER_MODULE}.`)) {
-      const escapedHelperPath = this._escapeJuliaStringLiteral(this._scriptPath);
-      code = `isdefined(Main, :${HELPER_MODULE}) || Base.include(Main, "${escapedHelperPath}")\n${code}`;
-    }
+    const helperGuard = code.includes(`${HELPER_MODULE}.`)
+      ? `isdefined(Main, :${HELPER_MODULE}) || Base.include(Main, "${this._escapeJuliaStringLiteral(this._scriptPath)}")\n`
+      : "";
     // Capture stdout via a temp file rather than the kernel's stream messages.
     // Positron's runtime supervisor surfaces stream output to the console even
     // for Silent executions, which leaked the raw packages JSON to the user.
@@ -754,6 +753,7 @@ export class JuliaPackageManager
     // Every function here is Base-qualified: this snippet runs in Main, where
     // bare names like `open` can be shadowed by user globals (issue #32).
     const wrappedCode =
+      helperGuard +
       `let __positron_io = Base.open("${escapedPath}", "w"), __positron_err = Base.open("${escapedPathErr}", "w")\n` +
       `try\n` +
       `Base.redirect_stdout(__positron_io) do\n` +

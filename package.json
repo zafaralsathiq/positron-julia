@@ -435,7 +435,7 @@
         "positron.julia.inlineResults.enabled": {
           "type": "boolean",
           "default": false,
-          "markdownDescription": "Mark code run from a Julia editor (`Ctrl+Enter`/`Cmd+Enter`, a selection, or a code cell) at the end of its last line: `✓` when it completes, `✗` when it throws an error. A marker clears when its code is edited, when the Julia session restarts, or with **Julia: Clear Inline Results**. Markers for `Ctrl+Enter`/`Cmd+Enter` need Positron 2026.02 or newer."
+          "markdownDescription": "Mark code run from a Julia editor (`Ctrl+Enter`/`Cmd+Enter`, a selection, or a code cell) at the end of its last line: `\u2713` when it completes, `\u2717` when it throws an error. A marker clears when its code is edited, when the Julia session restarts, or with **Julia: Clear Inline Results**. Markers for `Ctrl+Enter`/`Cmd+Enter` need Positron 2026.02 or newer."
         },
         "positron.julia.inlineResults.showValue": {
           "type": "boolean",
@@ -702,6 +702,8 @@
     "typescript": "^4.5.5"
   },
   "dependencies": {
+    "dotenv": "^8.2.0",
+    "node-fetch": "^3.3.2",
     "semver": "^7.6.3",
     "vscode-languageclient": "^9.0.1",
     "which": "^3.0.0"
